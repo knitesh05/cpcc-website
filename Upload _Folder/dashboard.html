@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Career Point Coaching Classes Dashboard</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+
+body { display: flex; height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #0b1f3a;
+    color: white;
+    padding: 20px;
+    position: relative;
+}
+
+.sidebar h2 {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 24px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.25;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    background: white;
+}
+
+.sidebar h2 img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.sidebar ul { list-style: none; }
+
+.sidebar ul li {
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover { background: #122c55; }
+.sidebar ul li.active { background: #122c55; }
+
+/* PROFILE IN SIDEBAR */
+.sidebarProfile {
+    margin-top: 20px;
+    padding: 10px;
+    background: #122c55;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    background: #f4f6f9;
+    padding: 80px 20px 20px;
+}
+
+.back-button {
+    position: fixed;
+    right: 28px;
+    top: 10mm;
+    z-index: 10;
+    border: 0;
+    border-radius: 24px;
+    padding: 11px 18px;
+    background: #0b1f3a;
+    color: white;
+    box-shadow: 0 8px 18px rgba(11, 31, 58, 0.25);
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.back-button:hover,
+.back-button:focus {
+    background: #122c55;
+    transform: translateY(-2px);
+    outline: 2px solid #0b1f3a;
+    outline-offset: 2px;
+}
+
+/* HEADER */
+.header {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.course-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.course-tabs button {
+    width: 120px;
+    height: 120px;
+    padding: 10px;
+    background: #e8f0ff;
+    border: 1px solid #c8d8f8;
+    border-left: 5px solid transparent;
+    color: #0b1f3a;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.course-tabs button:hover,
+.course-tabs button:focus {
+    background: #d8e8ff;
+    border-left-color: #00b4d8;
+    box-shadow: 0 8px 16px rgba(0, 180, 216, 0.2);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.course-tabs button.active {
+    background: #0b1f3a;
+    color: white;
+    border-color: #0b1f3a;
+}
+
+.course-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 140px;
+}
+
+.course-overview {
+    display: grid;
+    gap: 18px;
+}
+
+.course-overview-header {
+    border-left: 5px solid #0b1f3a;
+    padding-left: 14px;
+}
+
+.course-overview-header h3 {
+    color: #0b1f3a;
+    margin-bottom: 6px;
+}
+
+.course-overview-header p {
+    color: #475467;
+    line-height: 1.5;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.resource-card {
+    border: 1px solid #d9e2f2;
+    border-radius: 10px;
+    padding: 12px;
+    background: #f8fbff;
+}
+
+.resource-card h4 {
+    color: #0b1f3a;
+    margin-bottom: 6px;
+}
+
+.resource-card p {
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 9px;
+}
+
+.resource-card button {
+    width: auto;
+    padding: 7px 10px;
+    background: #0b1f3a;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.resource-card button:hover {
+    background: #122c55;
+}
+
+.course-management {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.course-management button {
+    padding: 10px 14px;
+    background: #0b1f3a;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.course-management button.secondary {
+    background: #e8f0ff;
+    color: #0b1f3a;
+}
+
+.course-action-status {
+    color: #475467;
+    font-size: 14px;
+}
+
+/* Zeta Prep video classroom */
+.zeta-classroom { border: 1px solid #d9e2f2; border-radius: 14px; padding: 18px; background: #f8fbff; }
+.zeta-classroom-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.zeta-classroom-header h3 { color: #0b1f3a; }
+.zeta-classroom-header p { color: #667085; font-size: 14px; margin-top: 4px; }
+.zeta-lecture-layout { display: grid; grid-template-columns: minmax(240px, 0.9fr) minmax(280px, 1.1fr); gap: 14px; align-items: start; }
+.zeta-subject-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.zeta-subject-tabs button { border: 1px solid #c8d8f8; background: white; color: #0b1f3a; border-radius: 20px; padding: 8px 12px; cursor: pointer; font-weight: 700; }
+.zeta-subject-tabs button.active, .zeta-subject-tabs button:hover, .zeta-subject-tabs button:focus { background: #0b1f3a; color: white; outline: none; }
+.zeta-player-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #0b1f3a; border-radius: 10px; overflow: hidden; }
+.zeta-player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.zeta-empty-state { padding: 28px 18px; border: 1px dashed #9bb4dc; border-radius: 10px; background: white; color: #475467; line-height: 1.5; }
+.zeta-empty-state strong { display: block; color: #0b1f3a; margin-bottom: 5px; }
+.zeta-playlist-link { display: inline-block; margin: 12px 0 16px; color: #0b1f3a; font-weight: 700; }
+.zeta-video-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.zeta-lecture-layout .zeta-video-list { grid-template-columns: 1fr; max-height: 360px; overflow-y: auto; padding-right: 3px; }
+.zeta-video-card { width: 100%; padding: 0; text-align: left; overflow: hidden; cursor: pointer; border: 1px solid #d9e2f2; border-radius: 10px; background: white; color: #101828; }
+.zeta-lecture-layout .zeta-video-card { display: grid; grid-template-columns: 118px 1fr; }
+.zeta-video-card:hover, .zeta-video-card:focus, .zeta-video-card.active { border-color: #0b1f3a; box-shadow: 0 6px 14px rgba(11, 31, 58, 0.14); outline: none; }
+.zeta-video-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e8f0ff; }
+.zeta-lecture-layout .zeta-video-card img { height: 100%; min-height: 82px; }
+.zeta-video-card-body { padding: 10px; }
+.zeta-video-card small { color: #667085; display: block; margin-bottom: 5px; }
+.zeta-video-card strong { display: block; line-height: 1.35; font-size: 14px; }
+.zeta-video-card .zeta-play-label { color: #0b1f3a; font-size: 12px; margin-top: 8px; font-weight: 700; }
+@media (max-width: 700px) { .resource-grid, .zeta-video-list, .zeta-lecture-layout { grid-template-columns: 1fr; } .zeta-lecture-layout .zeta-video-list { max-height: none; } .zeta-classroom { padding: 13px; } }
+
+.dashboard-section {
+    display: grid;
+    gap: 18px;
+}
+
+.section-heading {
+    margin-bottom: 2px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.info-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.info-card span {
+    display: block;
+    color: #667085;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.info-card strong {
+    color: #0b1f3a;
+    font-size: 20px;
+}
+
+.detail-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.detail-panel h3 {
+    margin-bottom: 12px;
+    color: #0b1f3a;
+}
+
+.detail-panel p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #856404;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.result-list,
+.payment-list {
+    display: grid;
+    gap: 10px;
+    padding-left: 18px;
+    line-height: 1.6;
+}
+
+.history-table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.history-table {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th,
+.history-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+.history-table th {
+    background: #0b1f3a;
+    color: white;
+    font-size: 13px;
+}
+
+.history-table td {
+    color: #344054;
+    font-size: 13px;
+}
+
+.history-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.activity-history-note {
+    padding: 13px 15px;
+    border: 1px solid #cfe7f1;
+    border-radius: 10px;
+    background: #f0f9fc;
+    color: #35566a;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.activity-history-table {
+    min-width: 620px;
+}
+
+.activity-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #edf2f7;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.activity-status.current,
+.activity-status.logged_out {
+    background: #e2f5e9;
+    color: #087a45;
+}
+
+.activity-status.interrupted {
+    background: #fff3d6;
+    color: #8a5a00;
+}
+
+.history-search {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.history-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #c8d8f8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.history-search button {
+    width: auto;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 8px;
+    background: #0b1f3a;
+    color: white;
+    cursor: pointer;
+}
+
+.about-section {
+    background: transparent;
+    width: min(1120px, 100%);
+    margin: 0 auto 28px;
+    color: #172033;
+}
+
+.about-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(26px, 5vw, 54px);
+    border-radius: 24px;
+    color: white;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(86, 214, 232, 0.3), transparent 25%),
+        linear-gradient(125deg, #0b1f3a 0%, #104c70 58%, #087c91 100%);
+    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.2);
+}
+
+.about-hero::after {
+    position: absolute;
+    z-index: -1;
+    right: -72px;
+    bottom: -180px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.035), 0 0 0 58px rgba(255, 255, 255, 0.025);
+    content: "";
+}
+
+.about-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #8deafa;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.about-hero h2 {
+    max-width: 760px;
+    margin-bottom: 14px;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.08;
+}
+
+.about-hero p {
+    max-width: 760px;
+    color: #e2edf5;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.about-location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.about-block {
+    margin-top: 28px;
+}
+
+.about-block-heading {
+    margin-bottom: 14px;
+}
+
+.about-block-heading span {
+    display: block;
+    margin-bottom: 5px;
+    color: #0d7891;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.about-block-heading h3 {
+    color: #0b1f3a;
+    font-size: clamp(21px, 3vw, 27px);
+}
+
+.about-block-heading p {
+    max-width: 720px;
+    margin-top: 7px;
+    color: #667085;
+    line-height: 1.6;
+}
+
+.about-results-grid,
+.about-program-grid,
+.about-benefits-grid,
+.about-branches-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.about-results-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-result-card,
+.about-program-card,
+.about-benefit-card,
+.about-branch-card {
+    border: 1px solid #e3eaf4;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(15, 36, 66, 0.055);
+}
+
+.about-result-card {
+    padding: 19px;
+}
+
+.about-result-card strong {
+    display: block;
+    color: #087c91;
+    font-size: clamp(28px, 4vw, 36px);
+    line-height: 1;
+}
+
+.about-result-card span {
+    display: block;
+    margin-top: 9px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.about-result-note {
+    margin-top: 9px;
+    color: #7a8698;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.about-program-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-program-card {
+    padding: 19px;
+}
+
+.about-program-card h4,
+.about-benefit-card h4,
+.about-branch-card h4 {
+    color: #0b1f3a;
+    font-size: 16px;
+}
+
+.about-program-card p {
+    margin-top: 7px;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.about-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.about-tag {
+    padding: 6px 9px;
+    border: 1px solid #dceaf2;
+    border-radius: 999px;
+    background: #f3f9fc;
+    color: #25536b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.about-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-benefit-card {
+    display: flex;
+    gap: 12px;
+    padding: 17px;
+}
+
+.about-benefit-mark {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #e8f7fa;
+    color: #087c91;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.about-benefit-card p,
+.about-branch-card p {
+    margin-top: 6px;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.about-branches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-branch-card {
+    padding: 19px;
+}
+
+.about-branch-card a {
+    display: inline-flex;
+    align-items: center;
+    margin: 12px 8px 0 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #eef8fa;
+    color: #087c91;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.about-branch-card a:hover,
+.about-branch-card a:focus {
+    background: #dff3f7;
+    text-decoration: underline;
+}
+
+.about-social-note {
+    margin-top: 13px;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.about-social-note strong {
+    color: #344054;
+}
+
+.home-section {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.home-card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.home-card.clickable {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-card.clickable:hover,
+.home-card.clickable:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+    outline: 2px solid #0b1f3a;
+    outline-offset: 2px;
+}
+
+.home-card h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.home-card p {
+    line-height: 1.6;
+    color: #333;
+}
+
+.home-teachers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.teacher-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    overflow: hidden;
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+    padding-bottom: 18px;
+}
+
+.teacher-card img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 16px auto 0;
+}
+
+.teacher-card h4 {
+    margin: 14px 0 6px;
+    font-size: 20px;
+}
+
+.teacher-card p {
+    margin: 4px 16px;
+    line-height: 1.5;
+}
+
+.home-bottom-image {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.home-teachers .home-bottom-image {
+    flex: 1 1 340px;
+    min-width: 280px;
+    margin-top: 0;
+    align-items: flex-start;
+}
+
+.home-bottom-image img {
+    width: 100%;
+    max-width: 560px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.home-feature-image {
+    width: 100% !important;
+    max-width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.about-image {
+    background: transparent;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    filter: brightness(0.7);
+    background: transparent;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* BUTTON */
+.logout {
+    margin-top: 15px;
+    padding: 10px;
+    width: auto;
+    min-width: calc(100% - 40px);
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+
+/* Modern student home */
+body {
+    min-width: 320px;
+    background: #eef3f9;
+}
+
+.sidebar {
+    width: 232px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    width: 118px;
+    height: 118px;
+    margin-bottom: 18px;
+}
+
+.sidebar ul li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 3px 0;
+}
+
+.sidebarProfile {
+    margin: 14px 0 58px;
+}
+
+.main {
+    height: 100vh;
+    overflow-y: auto;
+    padding: 22px 28px 42px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    min-height: 68px;
+    margin-bottom: 18px;
+    padding: 14px 20px;
+    border: 1px solid #e6edf7;
+    box-shadow: 0 8px 24px rgba(15, 36, 66, 0.06);
+}
+
+.header h2 {
+    color: #0b1f3a;
+    font-size: 22px;
+}
+
+.back-button {
+    top: 22px;
+    right: 32px;
+}
+
+.home-section {
+    gap: 18px;
+    margin-bottom: 0;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.6fr);
+    gap: 18px;
+    padding: 28px;
+    border-radius: 18px;
+    color: white;
+    background:
+        linear-gradient(120deg, rgba(11, 31, 58, 0.98), rgba(18, 76, 132, 0.92)),
+        #0b1f3a;
+    box-shadow: 0 14px 32px rgba(11, 31, 58, 0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.home-hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -65px;
+    top: -80px;
+    border: 28px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-kicker,
+.section-kicker {
+    color: #8fd9ed;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.hero-copy h1 {
+    max-width: 620px;
+    margin: 8px 0 10px;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.12;
+}
+
+.hero-copy p {
+    max-width: 620px;
+    color: #dbe9f5;
+    line-height: 1.65;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.hero-actions button,
+.primary-action,
+.secondary-action {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.hero-actions button:first-child,
+.primary-action {
+    background: #13b8d4;
+    color: #071827;
+}
+
+.hero-actions button:last-child,
+.secondary-action {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-progress {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-progress strong {
+    display: block;
+    margin: 5px 0;
+    font-size: 30px;
+}
+
+.progress-track {
+    height: 8px;
+    margin: 14px 0 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.progress-track span {
+    display: block;
+    width: 68%;
+    height: 100%;
+    border-radius: 20px;
+    background: #56d6e8;
+}
+
+.hero-progress small {
+    color: #dbe9f5;
+}
+
+.stats-grid,
+.home-resource-grid,
+.faculty-grid,
+.about-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card {
+    min-height: 118px;
+    padding: 16px;
+    border: 1px solid #e3eaf4;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(15, 36, 66, 0.07);
+}
+
+.stat-card span {
+    display: block;
+    color: #667085;
+    font-size: 13px;
+}
+
+.stat-card strong {
+    display: block;
+    margin: 8px 0 5px;
+    color: #0b1f3a;
+    font-size: 24px;
+}
+
+.stat-card small {
+    color: #78879a;
+}
+
+.home-panel {
+    border: 1px solid #e3eaf4;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(15, 36, 66, 0.06);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 18px 12px;
+}
+
+.panel-header h2,
+.panel-header h3 {
+    color: #0b1f3a;
+}
+
+.panel-header button,
+.text-action {
+    border: 0;
+    background: transparent;
+    color: #0d7891;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 14px;
+    padding: 0 18px 18px;
+}
+
+.continue-card,
+.schedule-card,
+.batch-card,
+.course-finder-card,
+.announcement-card {
+    border-radius: 12px;
+}
+
+.continue-card {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 14px;
+    background: #f5f9fd;
+}
+
+.continue-thumb {
+    display: grid;
+    min-height: 110px;
+    place-items: center;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(135deg, #0b1f3a, #13a8c6);
+    font-size: 38px;
+}
+
+.continue-card h3,
+.schedule-card h3,
+.batch-card h3,
+.announcement-card h3,
+.course-finder-card h3 {
+    color: #0b1f3a;
+}
+
+.continue-card p,
+.schedule-card p,
+.batch-card p,
+.announcement-card p,
+.course-finder-card p {
+    margin: 6px 0 10px;
+    color: #667085;
+    line-height: 1.5;
+}
+
+.schedule-card {
+    padding: 14px;
+    border: 1px solid #dfe8f4;
+    background: #fff;
+}
+
+.schedule-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.schedule-meta span,
+.badge {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #edf7fa;
+    color: #0d7891;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.home-resource-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 18px 18px;
+}
+
+.resource-shortcut {
+    min-height: 128px;
+    padding: 16px;
+    border: 1px solid #e1e8f2;
+    border-radius: 12px;
+    background: #f8fbff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.resource-shortcut:hover,
+.resource-shortcut:focus {
+    border-color: #91b9d6;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.resource-shortcut .resource-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 10px;
+    place-items: center;
+    border-radius: 9px;
+    background: #dff3f7;
+}
+
+.resource-shortcut h3 {
+    color: #0b1f3a;
+    font-size: 16px;
+}
+
+.resource-shortcut p {
+    margin-top: 5px;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.batch-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 0 18px 18px;
+    padding: 16px;
+    background: linear-gradient(100deg, #eef7fb, #f8fbff);
+    border: 1px solid #d9eaf2;
+}
+
+.batch-card button {
+    flex: 0 0 auto;
+}
+
+.batch-card .secondary-action {
+    border: 0;
+    background: #0b1f3a;
+    color: white;
+}
+
+.course-finder-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    margin: 0 18px 18px;
+    padding: 16px;
+    background: #f8fbff;
+}
+
+.course-finder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.course-chip {
+    border: 1px solid #bcd0e6;
+    border-radius: 20px;
+    padding: 8px 11px;
+    background: white;
+    color: #0b1f3a;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.course-chip:hover {
+    background: #0b1f3a;
+    color: white;
+}
+
+.faculty-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 18px 18px;
+}
+
+.teacher-card {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    text-align: left;
+}
+
+.teacher-card img {
+    width: 92px;
+    height: 92px;
+    margin: 0;
+}
+
+.teacher-card h4 {
+    margin: 0 0 5px;
+}
+
+.teacher-card p {
+    margin: 2px 0;
+}
+
+.about-grid {
+    grid-template-columns: 1fr 0.9fr;
+    padding: 0 18px 18px;
+}
+
+.announcement-card {
+    padding: 16px;
+    background: #f8fbff;
+}
+
+.announcement-card ul {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    padding-left: 18px;
+    color: #475467;
+    line-height: 1.45;
+}
+
+.home-bottom-image {
+    margin: 0;
+}
+
+.home-feature-image {
+    height: 220px;
+    border-radius: 12px;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .learning-grid { grid-template-columns: 1fr; }
+    .home-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+    body { display: block; height: auto; }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        position: relative;
+        padding: 12px;
+    }
+    .sidebar h2 { width: 72px; height: 72px; margin: 0 10px 8px 0; float: left; }
+    .sidebar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); clear: both; }
+    .sidebarProfile { display: none; }
+    .logout { position: static; width: 100%; margin-top: 8px; }
+    .main { height: auto; overflow: visible; padding: 18px 14px 30px; }
+    .header { margin-top: 0; }
+    .back-button { top: 92px; right: 14px; }
+    .home-hero { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .faculty-grid, .about-grid { grid-template-columns: 1fr; }
+    .course-finder-card { grid-template-columns: 1fr; }
+    .course-finder-actions { justify-content: flex-start; }
+}
+
+@media (max-width: 520px) {
+    .stats-grid, .home-resource-grid { grid-template-columns: 1fr; }
+    .about-results-grid, .about-program-grid, .about-benefits-grid, .about-branches-grid { grid-template-columns: 1fr; }
+    .continue-card { grid-template-columns: 1fr; }
+    .continue-thumb { min-height: 92px; }
+    .batch-card { align-items: flex-start; flex-direction: column; }
+    .teacher-card { grid-template-columns: 78px 1fr; }
+    .teacher-card img { width: 78px; height: 78px; }
+}
+</style>
+<style>html { visibility: hidden; }</style>
+<script>
+fetch("/api/me", { cache: "no-store" })
+    .then(response => response.json())
+    .then(result => {
+        if (!result.user || result.user.role !== "student") {
+            localStorage.removeItem("currentUser");
+            window.location.replace("intel.html");
+            return;
+        }
+        document.documentElement.style.visibility = "visible";
+    })
+    .catch(() => window.location.replace("intel.html"));
+</script>
+
+</head>
+
+<body>
+
+<button id="backButton" class="back-button" type="button" onclick="goBack()" aria-label="Go back">← Back</button>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>
+        <img src="images/CPCC LOGO.jpeg" alt="CPCC logo">
+    </h2>
+
+    <ul>
+        <li id="homeMenu" onclick="showHome()">🏠 Home</li>
+        <li id="coursesMenu" onclick="showCourses()">📚 Courses</li>
+        <li id="freeMaterialMenu" onclick="showFreeMaterial()">📥 Free Material</li>
+        <li id="liveClassesMenu" onclick="showLiveClasses()">📅 Live Classes</li>
+        <li id="resultsMenu" onclick="showResults()">📊 Results</li>
+        <li id="paymentsMenu" onclick="showPayments()">💳 Payments</li>
+        <li id="userHistoryMenu" onclick="showUserHistory()">🧾 Student History</li>
+        <li id="aboutMenu" onclick="showAbout()">ℹ️ About</li>
+    </ul>
+
+    <!-- PROFILE -->
+    <div class="sidebarProfile">
+        <p id="sname"></p>
+        <p id="semail"></p>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="header">
+        <h2 id="welcomeText"></h2>
+    </div>
+
+    <div class="home-section" id="homeSection">
+        <section class="home-hero">
+            <div class="hero-copy">
+                <span class="hero-kicker">Student Learning Hub</span>
+                <h1>Apni padhai ko <span style="color:#70dceb;">next level</span> par le jaao.</h1>
+                <p>Aaj ka plan, live class, study material aur performance ek hi jagah — simple, clear aur organized.</p>
+                <div class="hero-actions">
+                    <button type="button" onclick="openSelectedCourse()">Continue Learning</button>
+                    <button type="button" onclick="showCourses()">Explore Courses</button>
+                </div>
+            </div>
+            <div class="hero-progress">
+                <span>Current Course</span>
+                <strong id="heroCourse">Class</strong>
+                <div class="progress-track"><span></span></div>
+                <small>Weekly learning goal: 68% complete</small>
+            </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Student overview">
+            <article class="stat-card">
+                <span>Enrolled Course</span>
+                <strong id="statCourse">-</strong>
+                <small>Active academic plan</small>
+            </article>
+            <article class="stat-card">
+                <span>Live Classes</span>
+                <strong>1</strong>
+                <small>Next class today</small>
+            </article>
+            <article class="stat-card">
+                <span>Tests Attempted</span>
+                <strong>12</strong>
+                <small>Results pending: 2</small>
+            </article>
+            <article class="stat-card">
+                <span>Fee Status</span>
+                <strong id="statFeeStatus">Pending</strong>
+                <small id="statDueFee">Due amount</small>
+            </article>
+        </section>
+
+        <section class="home-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Today's Learning</span>
+                    <h2>Continue where you left off</h2>
+                </div>
+                <button type="button" onclick="openSelectedCourse()">View course &rarr;</button>
+            </div>
+            <div class="learning-grid">
+                <article class="continue-card">
+                    <div class="continue-thumb">▶</div>
+                    <div>
+                        <span class="badge">Latest lecture</span>
+                        <h3 id="learningTitle">Continue your latest chapter</h3>
+                        <p>Watch the recorded lesson and revise important concepts before the next class.</p>
+                        <button class="primary-action" type="button" onclick="openSelectedCourse()">Resume Learning</button>
+                    </div>
+                </article>
+                <article class="schedule-card">
+                    <span class="badge">Next class</span>
+                    <h3>Today's Live Session</h3>
+                    <p>Subject revision & doubt clearing</p>
+                    <div class="schedule-meta">
+                        <span>4:30 PM</span>
+                        <span>60 min</span>
+                    </div>
+                    <button class="text-action" type="button" onclick="showLiveClasses()">Open schedule &rarr;</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Quick Access</span>
+                    <h2>Study resources</h2>
+                </div>
+            </div>
+            <div class="home-resource-grid">
+                <article class="resource-shortcut" role="button" tabindex="0" onclick="openSelectedCourse()" onkeydown="if(event.key==='Enter'||event.key===' ') openSelectedCourse()">
+                    <span class="resource-icon">▶</span>
+                    <h3>Video Lectures</h3>
+                    <p>Chapter-wise recorded classes aur subject playlists.</p>
+                </article>
+                <article class="resource-shortcut" role="button" tabindex="0" onclick="showFreeMaterial()" onkeydown="if(event.key==='Enter'||event.key===' ') showFreeMaterial()">
+                    <span class="resource-icon">📄</span>
+                    <h3>Free Material</h3>
+                    <p>SSC, banking aur railway study resources.</p>
+                </article>
+                <article class="resource-shortcut" role="button" tabindex="0" onclick="showResults()" onkeydown="if(event.key==='Enter'||event.key===' ') showResults()">
+                    <span class="resource-icon">📊</span>
+                    <h3>Tests & Results</h3>
+                    <p>Latest score, performance aur academic progress.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Discover</span>
+                    <h2>Course finder & new batches</h2>
+                </div>
+            </div>
+            <div class="course-finder-card">
+                <div>
+                    <h3>Find the right course</h3>
+                    <p>Academic, competition aur skill development programs explore karein.</p>
+                </div>
+                <div class="course-finder-actions">
+                    <button class="course-chip" type="button" onclick="openCourseFromHome('9th')">Class 9</button>
+                    <button class="course-chip" type="button" onclick="openCourseFromHome('10th')">Class 10</button>
+                    <button class="course-chip" type="button" onclick="openCourseFromHome('12th-science')">12th Science</button>
+                    <button class="course-chip" type="button" onclick="openCourseFromHome('ssc')">SSC</button>
+                    <button class="course-chip" type="button" onclick="showCourses()">View All</button>
+                </div>
+            </div>
+            <div class="batch-card">
+                <div>
+                    <span class="badge">Admissions open</span>
+                    <h3>New Competition Batch</h3>
+                    <p>SSC • Bank • Railway • Vyapam • Pre-B.Ed • D.El.Ed</p>
+                </div>
+                <button class="secondary-action" type="button" onclick="openNewBatchMaterial()">Explore batch material</button>
+            </div>
+        </section>
+
+        <section class="home-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">CPCC</span>
+                    <h2>Meet your mentors</h2>
+                </div>
+                <button type="button" onclick="showAbout()">About us &rarr;</button>
+            </div>
+            <div class="faculty-grid">
+                <article class="teacher-card">
+                    <img src="images/abhishek.png" alt="Abhishek Sir" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27280%27 height=%27260%27%3E%3Crect width=%27280%27 height=%27260%27 fill=%27%230068b3%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27white%27 font-family=%27Arial%27 font-size=%2722%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27%3EAbhishek Sir%3C/text%3E%3C/svg%3E';">
+                    <div>
+                        <h4>Abhishek Sir</h4>
+                        <p><strong>Director & Founder</strong></p>
+                        <p>GATE in Mathematics 2022 • M.Sc • B.Sc</p>
+                    </div>
+                </article>
+                <article class="teacher-card">
+                    <img src="images/Vinay sir.png" alt="Vinay Sir">
+                    <div>
+                        <h4>Vinay Sir</h4>
+                        <p><strong>Managing Director & Co-founder</strong></p>
+                        <p>Education Psychology • Elementary Education • B.Sc</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Updates</span>
+                    <h2>Announcements & institute</h2>
+                </div>
+            </div>
+            <div class="about-grid">
+                <article class="announcement-card">
+                    <h3>Latest updates</h3>
+                    <ul>
+                        <li>New competition batch materials have been added.</li>
+                        <li>Live class schedule will be published before each session.</li>
+                        <li>Free SSC, Banking and Railway resources are available.</li>
+                    </ul>
+                </article>
+                <div class="home-bottom-image">
+                    <img class="home-feature-image" src="images/Group img.png" alt="Career Point Coaching students">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="about-section hidden" id="aboutSection">
+        <section class="about-hero" aria-labelledby="aboutTitle">
+            <span class="about-eyebrow">Welcome to Career Point Coaching Classes</span>
+            <h2 id="aboutTitle">Your Goal, Our Responsibility.</h2>
+            <p>Right Guidance, Better Education, Brighter Future. We help students across Birgaon and Urkura build strong concepts, grow with confidence, and prepare for their next academic or career milestone.</p>
+            <span class="about-location-badge">Birgaon <span aria-hidden="true">&bull;</span> Urkura</span>
+        </section>
+
+        <section class="about-block" aria-labelledby="aboutResultsTitle">
+            <div class="about-block-heading">
+                <span>Learning with purpose</span>
+                <h3 id="aboutResultsTitle">A focus on student progress</h3>
+                <p>Experienced faculty, structured learning, regular practice, and personal mentorship come together to support every learner.</p>
+            </div>
+            <div class="about-results-grid">
+                <article class="about-result-card">
+                    <strong>100%</strong>
+                    <span>Mathematics pass rate</span>
+                    <p class="about-result-note">Institute-reported result</p>
+                </article>
+                <article class="about-result-card">
+                    <strong>99%</strong>
+                    <span>Overall student pass rate</span>
+                    <p class="about-result-note">Institute-reported result</p>
+                </article>
+                <article class="about-result-card">
+                    <strong>80%</strong>
+                    <span>First Division achievers</span>
+                    <p class="about-result-note">Institute-reported result</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-block" aria-labelledby="aboutProgramsTitle">
+            <div class="about-block-heading">
+                <span>Programs</span>
+                <h3 id="aboutProgramsTitle">Find the right path for you</h3>
+            </div>
+            <div class="about-program-grid">
+                <article class="about-program-card">
+                    <h4>School Foundation &amp; Boards</h4>
+                    <p>Build a strong base with structured lessons and subject support.</p>
+                    <div class="about-tag-list">
+                        <span class="about-tag">Classes 5th-10th</span>
+                        <span class="about-tag">All subjects</span>
+                        <span class="about-tag">Classes 11th-12th</span>
+                        <span class="about-tag">PCMB &amp; Commerce</span>
+                    </div>
+                </article>
+                <article class="about-program-card">
+                    <h4>Undergraduate &amp; Postgraduate</h4>
+                    <p>Guidance for degree courses with focused subject learning.</p>
+                    <div class="about-tag-list">
+                        <span class="about-tag">B.Sc. / M.Sc.</span>
+                        <span class="about-tag">B.Tech (Mathematics)</span>
+                        <span class="about-tag">B.Com. / M.Com.</span>
+                        <span class="about-tag">BBA / BCA</span>
+                    </div>
+                </article>
+                <article class="about-program-card">
+                    <h4>Competitive &amp; Entrance Exams</h4>
+                    <p>Prepare with practice, revision, and clear exam-focused learning.</p>
+                    <div class="about-tag-list">
+                        <span class="about-tag">IIT-JAM</span>
+                        <span class="about-tag">IIT-JEE / NEET</span>
+                        <span class="about-tag">PET / PAT</span>
+                        <span class="about-tag">CUET</span>
+                        <span class="about-tag">Government Exams</span>
+                    </div>
+                </article>
+                <article class="about-program-card">
+                    <h4>Skills &amp; Personal Growth</h4>
+                    <p>Develop communication, confidence, and a thoughtful study plan.</p>
+                    <div class="about-tag-list">
+                        <span class="about-tag">English Foundation</span>
+                        <span class="about-tag">Personality Development</span>
+                        <span class="about-tag">Career Counselling</span>
+                        <span class="about-tag">Student Psychological Guidance</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-block" aria-labelledby="aboutWhyTitle">
+            <div class="about-block-heading">
+                <span>The CPCC approach</span>
+                <h3 id="aboutWhyTitle">Guidance that goes beyond the classroom</h3>
+            </div>
+            <div class="about-benefits-grid">
+                <article class="about-benefit-card">
+                    <span class="about-benefit-mark" aria-hidden="true">01</span>
+                    <div>
+                        <h4>Experienced, dedicated faculty</h4>
+                        <p>Subject-focused teaching that helps students understand concepts and build smart study habits.</p>
+                    </div>
+                </article>
+                <article class="about-benefit-card">
+                    <span class="about-benefit-mark" aria-hidden="true">02</span>
+                    <div>
+                        <h4>Small batches &amp; personal mentorship</h4>
+                        <p>Individual attention, doubt-clearing support, and regular academic progress tracking.</p>
+                    </div>
+                </article>
+                <article class="about-benefit-card">
+                    <span class="about-benefit-mark" aria-hidden="true">03</span>
+                    <div>
+                        <h4>Consistent practice &amp; revision</h4>
+                        <p>Weekly and monthly tests, assignments, pre-exam revision, study materials, and library support.</p>
+                    </div>
+                </article>
+                <article class="about-benefit-card">
+                    <span class="about-benefit-mark" aria-hidden="true">04</span>
+                    <div>
+                        <h4>Holistic student care</h4>
+                        <p>Workshops and guidance for time management, study planning, memory skills, motivation, and stress management.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-block" aria-labelledby="aboutContactTitle">
+            <div class="about-block-heading">
+                <span>Visit or contact us</span>
+                <h3 id="aboutContactTitle">We’re here to help you take the next step</h3>
+            </div>
+            <div class="about-branches-grid">
+                <article class="about-branch-card">
+                    <h4>Main Branch · Birgaon</h4>
+                    <p>Near Nagar Nigam Office, Birgaon</p>
+                    <a href="https://maps.google.com/?q=Near+Nagar+Nigam+Office,+Birgaon" target="_blank" rel="noopener noreferrer">Open location &rarr;</a>
+                </article>
+                <article class="about-branch-card">
+                    <h4>Branch 2 · Urkura</h4>
+                    <p>Bazar Chowk, Urkura</p>
+                    <a href="https://maps.google.com/?q=Bazar+Chowk,+Urkura" target="_blank" rel="noopener noreferrer">Open location &rarr;</a>
+                </article>
+            </div>
+            <article class="about-branch-card" style="margin-top:14px">
+                <h4>Phone &amp; WhatsApp</h4>
+                <p>For course information and batch updates, contact the coaching centre.</p>
+                <a href="tel:+917987687865">Call +91 79876 87865</a>
+                <a href="https://wa.me/917987687865" target="_blank" rel="noopener noreferrer">Message on WhatsApp &rarr;</a>
+                <p class="about-social-note"><strong>Follow us:</strong> Find Career Point Coaching Classes on Instagram and Facebook for batch updates and admission offers.</p>
+            </article>
+        </section>
+    </div>
+
+    <div class="course-section hidden" id="courseSection">
+        <div class="course-tabs" id="courseTabs"></div>
+        <div class="course-content hidden" id="courseContent"></div>
+    </div>
+
+    <div class="course-section hidden" id="freeMaterialSection">
+        <h3>Free Material & Resources</h3>
+        <div class="course-tabs" id="freeMaterialTabs"></div>
+        <div class="course-content hidden" id="freeMaterialContent"></div>
+    </div>
+
+    <div class="dashboard-section hidden" id="liveClassesSection">
+        <h2 class="section-heading">Live Classes</h2>
+        <div class="info-grid">
+            <div class="info-card"><span>Student</span><strong id="liveStudentName"></strong></div>
+            <div class="info-card"><span>Enrolled Course</span><strong id="liveStudentCourse"></strong></div>
+            <div class="info-card"><span>Next Class</span><strong>Coming Soon</strong></div>
+        </div>
+        <div class="detail-panel">
+            <h3>Class Schedule</h3>
+            <p>Live classes and meeting links will appear here when your batch is scheduled.</p>
+            <span class="status-badge">Schedule Pending</span>
+        </div>
+    </div>
+
+    <div class="dashboard-section hidden" id="resultsSection">
+        <h2 class="section-heading">Results & Progress</h2>
+        <div class="info-grid">
+            <div class="info-card"><span>Student</span><strong id="resultStudentName"></strong></div>
+            <div class="info-card"><span>Course</span><strong id="resultStudentCourse"></strong></div>
+            <div class="info-card"><span>Latest Score</span><strong>Not Published</strong></div>
+        </div>
+        <div class="detail-panel">
+            <h3>Academic Progress</h3>
+            <ul class="result-list">
+                <li>Test results will be displayed here.</li>
+                <li>Performance reports and rankings will be added after evaluation.</li>
+                <li>Contact the coaching office for result-related support.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="dashboard-section hidden" id="paymentsSection">
+        <h2 class="section-heading">Fee & Payments</h2>
+        <div class="info-grid">
+            <div class="info-card"><span>Student</span><strong id="paymentStudentName"></strong></div>
+            <div class="info-card"><span>Total Fee</span><strong id="totalFee"></strong></div>
+            <div class="info-card"><span>Paid Amount</span><strong id="paidFee"></strong></div>
+            <div class="info-card"><span>Due Amount</span><strong id="dueFee"></strong></div>
+        </div>
+        <div class="detail-panel">
+            <h3>Fee Details</h3>
+            <p><strong>Course:</strong> <span id="paymentStudentCourse"></span></p>
+            <p><strong>City:</strong> <span id="paymentStudentCity"></span></p>
+            <p><strong>Payment Status:</strong> <span class="status-badge" id="paymentStatus"></span></p>
+            <h3>Payment History</h3>
+            <ul class="payment-list" id="paymentHistory"></ul>
+        </div>
+    </div>
+
+    <div class="dashboard-section hidden" id="userHistorySection">
+        <h2 class="section-heading">My Student History</h2>
+        <p class="activity-history-note" id="activityHistoryNotice" role="status">
+            This page records sign-ins, sign-outs, dashboard sections opened, and time while this tab is visible.
+            It does not record passwords or text entered into forms. Authorized CPCC owners can review this activity.
+        </p>
+        <div class="info-grid">
+            <div class="info-card"><span>Login Sessions</span><strong id="historyTotalSessions">0</strong></div>
+            <div class="info-card"><span>Active Website Time</span><strong id="historyActiveTime">0 min</strong></div>
+            <div class="info-card"><span>Navigation Clicks</span><strong id="historyClickCount">0</strong></div>
+        </div>
+        <div class="history-table-wrap">
+            <table class="history-table activity-history-table">
+                <thead>
+                    <tr>
+                        <th>Login time</th>
+                        <th>Logout time</th>
+                        <th>Time on site</th>
+                        <th>Session status</th>
+                    </tr>
+                </thead>
+                <tbody id="activitySessionsBody"></tbody>
+            </table>
+        </div>
+        <h3 class="section-heading">Recent dashboard activity</h3>
+        <div class="history-table-wrap">
+            <table class="history-table activity-history-table">
+                <thead>
+                    <tr><th>Date &amp; time</th><th>Clicked action</th><th>Section</th></tr>
+                </thead>
+                <tbody id="activityEventsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="zeta-prep-config.js"></script>
+<script>
+
+// 🔥 correct user get
+let data = JSON.parse(localStorage.getItem("currentUser")) || {};
+
+// ❌ अगर login नहीं किया तो redirect
+if(!localStorage.getItem("currentUser")) {
+    window.location.href = "intel.html";
+}
+
+function cleanName(value) {
+    value = (value || "").toString().trim();
+    return (value && value !== "undefined" && value !== "null") ? value : "";
+}
+
+let fullName = cleanName(data.fullName);
+let firstName = cleanName(data.fname);
+let lastName = cleanName(data.lname);
+let displayName = fullName || [firstName, lastName].filter(Boolean).join(" ");
+if(!displayName) {
+    displayName = data.email ? data.email.split("@")[0] : "Student";
+}
+
+// ✅ show data
+document.getElementById("welcomeText").innerHTML =
+    "Welcome 👋 " + displayName;
+
+document.getElementById("sname").innerHTML =
+    "👤 " + displayName;
+
+document.getElementById("semail").innerHTML =
+    "📧 " + (data.email || "");
+
+let homeCourse = data.course || "Course not selected";
+let heroCourse = document.getElementById("heroCourse");
+let statCourse = document.getElementById("statCourse");
+let learningTitle = document.getElementById("learningTitle");
+if(heroCourse) heroCourse.textContent = homeCourse;
+if(statCourse) statCourse.textContent = homeCourse;
+if(learningTitle) learningTitle.textContent = homeCourse === "Course not selected"
+    ? "Select a course and begin learning"
+    : homeCourse + " - Continue current chapter";
+
+function setSidebarActive(menuId) {
+    document.querySelectorAll(".sidebar ul li").forEach(li => li.classList.remove("active"));
+    let activeItem = document.getElementById(menuId);
+    if(activeItem) activeItem.classList.add("active");
+}
+
+function goBack() {
+    if(new URLSearchParams(window.location.search).has("course")) {
+        window.history.replaceState({}, "Career Point Coaching Classes Dashboard", "dashboard.html");
+        activeCourse = null;
+        document.title = "Career Point Coaching Classes Dashboard";
+        showCourses();
+        return;
+    }
+
+    if(window.history.length > 1) {
+        window.history.back();
+        return;
+    }
+
+    if(new URLSearchParams(window.location.search).has("course")) {
+        window.location.href = "dashboard.html";
+        return;
+    }
+
+    showHome();
+}
+
+function showHome() {
+    if(new URLSearchParams(window.location.search).has("course")) {
+        window.history.replaceState({}, document.title, "dashboard.html");
+        activeCourse = null;
+        document.title = "Career Point Coaching Classes Dashboard";
+    }
+    document.getElementById("courseSection").classList.add("hidden");
+    document.getElementById("aboutSection").classList.add("hidden");
+    document.getElementById("freeMaterialSection").classList.add("hidden");
+    document.getElementById("liveClassesSection").classList.add("hidden");
+    document.getElementById("resultsSection").classList.add("hidden");
+    document.getElementById("paymentsSection").classList.add("hidden");
+    document.getElementById("userHistorySection").classList.add("hidden");
+    document.getElementById("homeSection").classList.remove("hidden");
+    setSidebarActive("homeMenu");
+
+    let studentKey = (data.email || "student").toLowerCase();
+    let paymentData = JSON.parse(localStorage.getItem("payments_" + studentKey)) || { payments: [] };
+    let paid = paymentData.payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+    let due = Math.max(getCourseFee(data.course) - paid, 0);
+    let feeStatus = document.getElementById("statFeeStatus");
+    let dueFee = document.getElementById("statDueFee");
+    if(feeStatus) feeStatus.textContent = due === 0 ? "Paid" : paid === 0 ? "Pending" : "Partial";
+    if(dueFee) dueFee.textContent = due === 0 ? "All dues cleared" : formatCurrency(due) + " due";
+}
+
+function openNewBatchMaterial() {
+    activeFreeMaterial = "ssc";
+    showFreeMaterial();
+}
+
+function openAcademicCourses() {
+    showCourses();
+}
+
+function openCourseFromHome(courseKey) {
+    window.location.href = "dashboard.html?course=" + encodeURIComponent(courseKey);
+}
+
+function openSelectedCourse() {
+    let courseKey = data.course || "9th";
+    openCourseFromHome(courseKey);
+}
+
+function showCourses() {
+    document.getElementById("homeSection").classList.add("hidden");
+    document.getElementById("aboutSection").classList.add("hidden");
+    document.getElementById("freeMaterialSection").classList.add("hidden");
+    document.getElementById("liveClassesSection").classList.add("hidden");
+    document.getElementById("resultsSection").classList.add("hidden");
+    document.getElementById("paymentsSection").classList.add("hidden");
+    document.getElementById("userHistorySection").classList.add("hidden");
+    document.getElementById("courseSection").classList.remove("hidden");
+    let selectedCourse = new URLSearchParams(window.location.search).get("course");
+    if(!selectedCourse) {
+        activeCourse = null;
+    }
+    document.getElementById("courseTabs").classList.toggle("hidden", Boolean(selectedCourse));
+    setSidebarActive("coursesMenu");
+    renderCourseTabs();
+    renderCourseContent();
+}
+
+function showAbout() {
+    document.getElementById("homeSection").classList.add("hidden");
+    document.getElementById("courseSection").classList.add("hidden");
+    document.getElementById("freeMaterialSection").classList.add("hidden");
+    document.getElementById("liveClassesSection").classList.add("hidden");
+    document.getElementById("resultsSection").classList.add("hidden");
+    document.getElementById("paymentsSection").classList.add("hidden");
+    document.getElementById("userHistorySection").classList.add("hidden");
+    document.getElementById("aboutSection").classList.remove("hidden");
+    setSidebarActive("aboutMenu");
+}
+
+function showFreeMaterial() {
+    document.getElementById("homeSection").classList.add("hidden");
+    document.getElementById("courseSection").classList.add("hidden");
+    document.getElementById("aboutSection").classList.add("hidden");
+    document.getElementById("liveClassesSection").classList.add("hidden");
+    document.getElementById("resultsSection").classList.add("hidden");
+    document.getElementById("paymentsSection").classList.add("hidden");
+    document.getElementById("userHistorySection").classList.add("hidden");
+    document.getElementById("freeMaterialSection").classList.remove("hidden");
+    setSidebarActive("freeMaterialMenu");
+    renderFreeMaterialTabs();
+    renderFreeMaterialContent();
+}
+
+function hideDashboardSections() {
+    ["homeSection", "courseSection", "aboutSection", "freeMaterialSection", "liveClassesSection", "resultsSection", "paymentsSection", "userHistorySection"].forEach(function(id) {
+        document.getElementById(id).classList.add("hidden");
+    });
+}
+
+function showLiveClasses() {
+    hideDashboardSections();
+    document.getElementById("liveClassesSection").classList.remove("hidden");
+    document.getElementById("liveStudentName").textContent = displayName;
+    document.getElementById("liveStudentCourse").textContent = data.course || "Not selected";
+    setSidebarActive("liveClassesMenu");
+}
+
+function showResults() {
+    hideDashboardSections();
+    document.getElementById("resultsSection").classList.remove("hidden");
+    document.getElementById("resultStudentName").textContent = displayName;
+    document.getElementById("resultStudentCourse").textContent = data.course || "Not selected";
+    setSidebarActive("resultsMenu");
+}
+
+function getCourseFee(course) {
+    let fees = {
+        "8th": 12000, "9th": 12000, "10th": 14000,
+        "11th-science": 18000, "11th-commerce": 16000,
+        "12th-science": 20000, "12th-commerce": 18000,
+        ssc: 15000, bank: 15000, railway: 14000, nda: 18000
+    };
+    return fees[course] || 15000;
+}
+
+function formatCurrency(amount) {
+    return "Rs. " + amount.toLocaleString("en-IN");
+}
+
+function showPayments() {
+    hideDashboardSections();
+    document.getElementById("paymentsSection").classList.remove("hidden");
+
+    let studentKey = (data.email || "student").toLowerCase();
+    let paymentData = JSON.parse(localStorage.getItem("payments_" + studentKey)) || { payments: [] };
+    let total = getCourseFee(data.course);
+    let paid = paymentData.payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+    let due = Math.max(total - paid, 0);
+
+    document.getElementById("paymentStudentName").textContent = displayName;
+    document.getElementById("paymentStudentCourse").textContent = data.course || "Not selected";
+    document.getElementById("paymentStudentCity").textContent = data.city || "Not selected";
+    document.getElementById("totalFee").textContent = formatCurrency(total);
+    document.getElementById("paidFee").textContent = formatCurrency(paid);
+    document.getElementById("dueFee").textContent = formatCurrency(due);
+    document.getElementById("paymentStatus").textContent = due === 0 ? "Paid" : paid === 0 ? "Payment Pending" : "Partially Paid";
+
+    let history = document.getElementById("paymentHistory");
+    history.innerHTML = "";
+    if(!paymentData.payments.length) {
+        history.innerHTML = "<li>No payments recorded yet.</li>";
+    } else {
+        paymentData.payments.forEach(function(payment) {
+            let item = document.createElement("li");
+            item.textContent = formatCurrency(Number(payment.amount || 0)) + " - " + (payment.date || "Date not available");
+            history.appendChild(item);
+        });
+    }
+    setSidebarActive("paymentsMenu");
+}
+
+async function showUserHistory() {
+    hideDashboardSections();
+    document.getElementById("userHistorySection").classList.remove("hidden");
+    setSidebarActive("userHistoryMenu");
+    let historyClickSaved = await trackStudentActivity("Student History", "history");
+    await loadStudentActivityHistory();
+    if(!historyClickSaved) {
+        document.getElementById("activityHistoryNotice").textContent =
+            "The history page opened, but this visit could not be recorded. Please refresh and try again.";
+    }
+}
+
+function formatActivityDate(value) {
+    let date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "Unknown" : date.toLocaleString("en-IN");
+}
+
+function formatActivityDuration(seconds) {
+    let total = Math.max(0, Math.floor(Number(seconds) || 0));
+    let hours = Math.floor(total / 3600);
+    let minutes = Math.floor((total % 3600) / 60);
+    if(hours) return hours + " hr " + minutes + " min";
+    if(minutes) return minutes + " min";
+    return total + " sec";
+}
+
+function escapeActivityHtml(value) {
+    let element = document.createElement("span");
+    element.textContent = String(value ?? "");
+    return element.innerHTML;
+}
+
+function activitySessionStatus(status) {
+    if(status === "current") return "Active now";
+    if(status === "active_elsewhere") return "Active in another tab/device";
+    if(status === "logged_out") return "Logged out";
+    return "No logout recorded";
+}
+
+async function loadStudentActivityHistory() {
+    let notice = document.getElementById("activityHistoryNotice");
+    try {
+        let response = await fetch("/api/student/activity", { cache: "no-store" });
+        let result = await response.json().catch(() => ({}));
+        if(!response.ok) throw new Error(result.error || "Could not load activity history");
+
+        document.getElementById("historyTotalSessions").textContent = result.summary.sessions;
+        document.getElementById("historyActiveTime").textContent =
+            Math.floor(result.summary.activeSeconds / 60) + " min";
+        document.getElementById("historyClickCount").textContent = result.summary.clicks;
+
+        let sessionsBody = document.getElementById("activitySessionsBody");
+        sessionsBody.innerHTML = result.sessions.length
+            ? result.sessions.map(session => {
+                let status = session.session_status;
+                return `<tr>
+                    <td>${escapeActivityHtml(formatActivityDate(session.login_at))}</td>
+                    <td>${session.logout_at ? escapeActivityHtml(formatActivityDate(session.logout_at)) : "-"}</td>
+                    <td>${escapeActivityHtml(formatActivityDuration(session.duration_seconds))}</td>
+                    <td><span class="activity-status ${escapeActivityHtml(status)}">${escapeActivityHtml(activitySessionStatus(status))}</span></td>
+                </tr>`;
+            }).join("")
+            : "<tr><td colspan=\"4\">No login history has been recorded yet.</td></tr>";
+
+        let eventsBody = document.getElementById("activityEventsBody");
+        eventsBody.innerHTML = result.events.length
+            ? result.events.map(event => {
+                let action = event.event_type === "click" ? event.event_label
+                    : event.event_type === "logout" ? "Logged out"
+                    : event.event_type === "activity_started" ? "Activity tracking started"
+                    : "Logged in";
+                return `<tr>
+                    <td>${escapeActivityHtml(formatActivityDate(event.created_at))}</td>
+                    <td>${escapeActivityHtml(action)}</td>
+                    <td>${escapeActivityHtml(event.section.replace(/_/g, " "))}</td>
+                </tr>`;
+            }).join("")
+            : "<tr><td colspan=\"3\">No dashboard activity recorded yet.</td></tr>";
+        notice.textContent = "This page records sign-ins, sign-outs, dashboard sections opened, and time while this tab is visible. It does not record passwords or text entered into forms. Authorized CPCC owners can review this activity.";
+    } catch(error) {
+        notice.textContent = error.message;
+    }
+}
+
+if(!new URLSearchParams(window.location.search).has("course")) {
+    showHome();
+}
+
+function getActivitySection() {
+    let activeMenu = document.querySelector(".sidebar ul li.active");
+    let sections = {
+        homeMenu: "home",
+        coursesMenu: "courses",
+        freeMaterialMenu: "free_material",
+        liveClassesMenu: "live_classes",
+        resultsMenu: "results",
+        paymentsMenu: "payments",
+        userHistoryMenu: "history",
+        aboutMenu: "about"
+    };
+    return activeMenu && sections[activeMenu.id] ? sections[activeMenu.id] : "learning";
+}
+
+async function trackStudentActivity(label, section) {
+    try {
+        let response = await fetch("/api/student/activity/events", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            keepalive: true,
+            body: JSON.stringify({ label,section })
+        });
+        let result = await response.json().catch(() => ({}));
+        if(!response.ok) throw new Error(result.error || "Could not save dashboard activity");
+        return true;
+    } catch(error) {
+        let notice = document.getElementById("activityHistoryNotice");
+        if(notice) notice.textContent = error.message;
+        return false;
+    }
+}
+
+function sendStudentActivityHeartbeat(visible) {
+    fetch("/api/student/activity/heartbeat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({ visible })
+    }).then(async response => {
+        if(!response.ok) {
+            let result = await response.json().catch(() => ({}));
+            throw new Error(result.error || "Could not update active website time");
+        }
+    }).catch(error => {
+        let notice = document.getElementById("activityHistoryNotice");
+        if(notice) notice.textContent = error.message;
+    });
+}
+
+function startStudentActivityTracking() {
+    document.addEventListener("click", event => {
+        let target = event.target instanceof Element
+            ? event.target.closest("button,a,[role='button'],li[onclick]")
+            : null;
+        if(!target || target.id === "userHistoryMenu") return;
+        let label = (target.getAttribute("aria-label") || target.getAttribute("title") || target.textContent || "")
+            .replace(/\s+/g, " ").trim().slice(0, 160);
+        if(label) trackStudentActivity(label,getActivitySection());
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        sendStudentActivityHeartbeat(document.visibilityState === "visible");
+    });
+    window.addEventListener("pagehide", () => sendStudentActivityHeartbeat(false));
+    window.setInterval(() => {
+        sendStudentActivityHeartbeat(document.visibilityState === "visible");
+    },60000);
+    sendStudentActivityHeartbeat(document.visibilityState === "visible");
+}
+
+let courseList = [
+    { key: "5th", label: "5th", content: "Welcome to 5th class content. Access study material and practice for all subjects." },
+    { key: "6th", label: "6th", content: "Welcome to 6th class content. Find chapter notes, exercises, and video lessons." },
+    { key: "7th", label: "7th", content: "Welcome to 7th class content. Study all subjects with easy explanations and test papers." },
+    { key: "8th", label: "8th", content: "Welcome to 8th class content. Find study material, live sessions, and practice tests for Class 8." },
+    { key: "9th", label: "9th", content: "Welcome to 9th class content. Access chapter summaries, worksheets, and exam tips for Class 9." },
+    { key: "10th", label: "10th", content: "Welcome to 10th class content. Explore board preparation resources, sample papers, and revision notes." },
+    { key: "11th-science", label: "11th - Science", content: "Welcome to 11th Science. Get topic-wise lessons, video classes, and practice for Physics, Chemistry and Biology." },
+    { key: "11th-commerce", label: "11th - Commerce", content: "Welcome to 11th Commerce. Get accounts, economics, business studies and commerce exam guidance." },
+    { key: "12th-science", label: "12th - Science", content: "Welcome to 12th Science. Access advanced board resources, chapter tests, and exam tips for Science stream." },
+    { key: "12th-commerce", label: "12th - Commerce", content: "Welcome to 12th Commerce. Find course material for business studies, economics, and accountancy." },
+    { key: "msc", label: "M.Sc", content: "Welcome to M.Sc coaching. Advance your mathematics and science knowledge for postgraduate studies." },
+    { key: "bsc", label: "B.Sc", content: "Welcome to B.Sc coaching. Get help in all science subjects and practical preparation." },
+    { key: "btech", label: "B.Tech", content: "Welcome to B.Tech coaching. Prepare for engineering foundation and branch-specific concepts." },
+    { key: "bcom", label: "B.Com", content: "Welcome to B.Com coaching. Learn accounting, finance, business studies and commerce skills." },
+    { key: "bba", label: "BBA", content: "Welcome to BBA coaching. Improve business management, marketing and soft skills." },
+    { key: "ssc", label: "SSC", content: "Welcome to SSC coaching. Prepare for SSC exams with practice sets, syllabus coverage, and current affairs." },
+    { key: "bank", label: "Bank", content: "Welcome to Bank exam coaching. Find reasoning, quantitative aptitude, and English lessons for banking exams." },
+    { key: "railway", label: "Railway", content: "Welcome to Railway exam coaching. Study general awareness, maths and reasoning for railway recruitment tests." },
+    { key: "police", label: "Police", content: "Welcome to Police exam coaching. Prepare for police recruitment with reasoning, maths and general knowledge." },
+    { key: "si", label: "SI", content: "Welcome to SI exam coaching. Get preparation material for Sub-Inspector exams." },
+    { key: "army", label: "Army", content: "Welcome to Army exam coaching. Study for army selection and written exams." },
+    { key: "navy", label: "Navy", content: "Welcome to Navy exam coaching. Prepare for naval entrance test and recruitment exams." },
+    { key: "airforce", label: "Airforce", content: "Welcome to Airforce exam coaching. Access study material for airforce recruitment tests." },
+    { key: "navoday", label: "Navoday", content: "Welcome to Navoday coaching. Prepare for Navodaya entrance exams and affiliated practice." },
+    { key: "vyapam", label: "Vyapam", content: "Welcome to Vyapam coaching. Prepare for state-level recruitment exams with practice papers and syllabus coverage." },
+    { key: "pre-bed", label: "Pre-B.Ed", content: "Welcome to Pre-B.Ed coaching. Get exam preparation and teaching aptitude support." },
+    { key: "d-el-ed", label: "D.El.Ed", content: "Welcome to D.El.Ed coaching. Learn elementary education subjects and teaching methodology." },
+    { key: "ppt", label: "PPT", content: "Welcome to PPT exam coaching. Find preparation resources for professional aptitude tests." },
+    { key: "iit-jam", label: "IIT JAM", content: "Welcome to IIT JAM coaching. Study advanced science and maths topics for JAM preparation." },
+    { key: "pet", label: "PET", content: "Welcome to PET exam coaching. Prepare for pre-engineering and technical entrance tests." },
+    { key: "spoken-english", label: "Spoken English", content: "Welcome to Spoken English coaching. Improve speaking, pronunciation and conversational skills." },
+    { key: "english-grammar", label: "English Grammar", content: "Welcome to English Grammar coaching. Strengthen grammar, writing and sentence skills." },
+    { key: "personality-development", label: "Personality Development", content: "Welcome to Personality Development classes. Build confidence, communication and interview skills." },
+    { key: "interview-career-counselling", label: "Interview & Career Counseling", content: "Welcome to Interview and Career Counseling. Get guidance on interviews, career choices and counselling." }
+];
+
+let activeCourse = null;
+let activeFreeMaterial = null;
+let activeZetaSubject = null;
+let activeZetaVideo = null;
+let zetaVideoTitles = window.zetaPrepVideoTitles || {};
+let isZetaLectureOpen = false;
+
+function renderCourseTabs() {
+    let tabs = document.getElementById("courseTabs");
+    tabs.innerHTML = "";
+    courseList.forEach(item => {
+        let btn = document.createElement("button");
+        btn.textContent = item.label;
+        btn.dataset.key = item.key;
+        if(item.key === activeCourse) {
+            btn.classList.add("active");
+        }
+        btn.onclick = function() {
+            openCourseTab(item.key);
+        };
+        tabs.appendChild(btn);
+    });
+}
+
+function openCourseTab(courseKey) {
+    window.location.href = "dashboard.html?course=" + encodeURIComponent(courseKey);
+}
+
+function renderCourseContent() {
+    let target = document.getElementById("courseContent");
+    let selectedCourse = new URLSearchParams(window.location.search).get("course");
+    if(!selectedCourse) {
+        target.classList.add("hidden");
+        return;
+    }
+    if(!activeCourse) {
+        target.classList.add("hidden");
+        return;
+    }
+    let content = courseList.find(item => item.key === activeCourse);
+    if(!content) content = courseList[0];
+    target.classList.remove("hidden");
+
+    let resourceDetails = getCourseResourceDetails(content);
+    target.innerHTML = `
+        <div class="course-overview">
+            <div class="course-overview-header">
+                <h3>${content.label} Course Center</h3>
+                <p>${content.content}</p>
+                <p><strong>Focus:</strong> ${resourceDetails.focus}</p>
+            </div>
+            <div>
+                <h3>Course Resources</h3>
+                <div class="resource-grid">
+                    ${resourceDetails.resources.map(resource => `
+                        <div class="resource-card">
+                            <h4>${resource.title}</h4>
+                            <p>${resource.description}</p>
+                            <button type="button" onclick="openCourseResource('${resource.title}')">Open Resource</button>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+            <div class="course-management">
+                <button type="button" onclick="saveCoursePlan()">Save My Course Plan</button>
+                <button type="button" class="secondary" onclick="showCourseSupport()">Request Course Support</button>
+                <span class="course-action-status" id="courseActionStatus"></span>
+            </div>
+            ${isZetaLectureOpen ? renderZetaPrepClassroom(content) : ""}
+        </div>
+    `;
+
+    loadZetaVideoTitles();
+}
+
+function renderZetaPrepClassroom(course) {
+    let subjects = window.zetaPrepCourses && window.zetaPrepCourses[course.key];
+    if(!subjects || !subjects.length) return "";
+
+    if(!subjects.some(item => item.subject === activeZetaSubject)) {
+        activeZetaSubject = subjects[0].subject;
+        activeZetaVideo = subjects[0].videoIds[0];
+    }
+    let selected = subjects.find(item => item.subject === activeZetaSubject) || subjects[0];
+    if(!selected.videoIds.includes(activeZetaVideo)) activeZetaVideo = selected.videoIds[0] || null;
+    let hasVideos = selected.videoIds.length > 0;
+
+    return `
+        <section class="zeta-classroom" aria-label="Zeta Prep video classroom">
+            <div class="zeta-classroom-header">
+                <div>
+                    <h3>Zeta Prep Video Classroom</h3>
+                    <p>${course.label} &middot; ${selected.subject} &middot; ${selected.playlistTitle}</p>
+                </div>
+            </div>
+            <div class="zeta-subject-tabs" role="tablist" aria-label="Choose subject">
+                ${subjects.map(item => `<button type="button" class="${item.subject === selected.subject ? "active" : ""}" onclick="selectZetaSubject('${item.subject}')">${item.subject}</button>`).join("")}
+            </div>
+            ${hasVideos ? `
+                <div class="zeta-lecture-layout">
+                    <div>
+                        <div class="zeta-player-wrap">
+                            <iframe id="zetaPlayer" src="https://www.youtube-nocookie.com/embed/${activeZetaVideo}?rel=0" title="Zeta Prep ${course.label} ${selected.subject} video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                <a class="zeta-playlist-link" href="https://www.youtube.com/playlist?list=${selected.playlistId}" target="_blank" rel="noopener noreferrer">View full playlist on YouTube ↗</a>
+                    </div>
+                    <div class="zeta-video-list" aria-label="${selected.subject} videos">
+                ${selected.videoIds.map((videoId, index) => `
+                    <button type="button" class="zeta-video-card ${videoId === activeZetaVideo ? "active" : ""}" onclick="playZetaPrepVideo('${videoId}')">
+                        <img src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg" alt="Zeta Prep video thumbnail" loading="lazy">
+                        <span class="zeta-video-card-body">
+                            <small>${course.label} &middot; ${selected.subject} &middot; Video ${index + 1}</small>
+                            <strong class="zeta-video-title" data-video-id="${videoId}">Loading title from YouTube…</strong>
+                            <span class="zeta-play-label">▶ Play in website</span>
+                        </span>
+                    </button>
+                `).join("")}
+                    </div>
+                </div>
+            ` : `
+                <div class="zeta-empty-state">
+                    <strong>Physics videos are coming soon.</strong>
+                    Zeta Prep has no 12th Physics playlist available yet. This section will show real videos as soon as a playlist is added to the configuration.
+                </div>
+            `}
+        </section>
+    `;
+}
+
+function selectZetaSubject(subject) {
+    let subjects = window.zetaPrepCourses && window.zetaPrepCourses[activeCourse];
+    let selected = subjects && subjects.find(item => item.subject === subject);
+    if(!selected) return;
+    activeZetaSubject = selected.subject;
+    activeZetaVideo = selected.videoIds[0] || null;
+    renderCourseContent();
+}
+
+function playZetaPrepVideo(videoId) {
+    activeZetaVideo = videoId;
+    renderCourseContent();
+    let player = document.getElementById("zetaPlayer");
+    if(player) player.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function loadZetaVideoTitles() {
+    document.querySelectorAll(".zeta-video-title[data-video-id]").forEach(function(titleElement) {
+        let title = zetaVideoTitles[titleElement.dataset.videoId];
+        titleElement.textContent = title || "Open on YouTube to view the title";
+    });
+}
+
+function getCourseResourceDetails(course) {
+    let focus = "Concept building, regular practice, revision and assessment.";
+    let resourceType = "chapter-wise notes";
+
+    if(["5th", "6th", "7th", "8th", "9th", "10th"].includes(course.key)) {
+        focus = "School subjects, chapter concepts, worksheets and exam revision.";
+        resourceType = "chapter notes";
+    } else if(course.key.includes("science")) {
+        focus = "Physics, Chemistry, Biology/Mathematics concepts and board preparation.";
+        resourceType = "topic-wise science notes";
+    } else if(course.key.includes("commerce")) {
+        focus = "Accountancy, Economics, Business Studies and exam writing practice.";
+        resourceType = "commerce subject notes";
+    } else if(["msc", "bsc", "btech", "bcom", "bba"].includes(course.key)) {
+        focus = "Degree-level concepts, assignments, practical preparation and examinations.";
+        resourceType = "subject notes and assignments";
+    } else if(["ssc", "bank", "railway", "police", "si", "army", "navy", "airforce", "navoday", "vyapam", "pre-bed", "d-el-ed", "ppt", "iit-jam", "pet"].includes(course.key)) {
+        focus = "Syllabus coverage, previous papers, mock tests and exam strategy.";
+        resourceType = "exam preparation notes";
+    } else {
+        focus = "Communication, confidence, practical skills and guided exercises.";
+        resourceType = "guided practice material";
+    }
+
+    return {
+        focus,
+        resources: [
+            { title: "▶ Lectures", description: `Watch available lecture playlists for ${course.label}.` },
+            { title: "Study Notes", description: `${resourceType} for ${course.label}.` },
+            { title: "Practice Sets", description: `Practice questions and exercises for ${course.label}.` },
+            { title: "Test & Assessment", description: `Unit tests and progress checks for ${course.label}.` },
+            { title: "Revision Plan", description: `A structured revision path for ${course.label}.` }
+        ]
+    };
+}
+
+function openCourseResource(resourceName) {
+    if(resourceName === "▶ Lectures") {
+        let hasLecturePlaylist = window.zetaPrepCourses && window.zetaPrepCourses[activeCourse];
+        if(!hasLecturePlaylist) {
+            document.getElementById("courseActionStatus").textContent = "Lecture playlist is not available for this course yet.";
+            return;
+        }
+        isZetaLectureOpen = true;
+        renderCourseContent();
+        let classroom = document.querySelector(".zeta-classroom");
+        if(classroom) classroom.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+    }
+    document.getElementById("courseActionStatus").textContent = resourceName + " opened for " + courseList.find(item => item.key === activeCourse).label + ".";
+}
+
+function saveCoursePlan() {
+    let planKey = "coursePlan_" + ((data.email || "student").toLowerCase());
+    localStorage.setItem(planKey, JSON.stringify({ course: activeCourse, savedAt: new Date().toISOString() }));
+    document.getElementById("courseActionStatus").textContent = "Course plan saved successfully.";
+}
+
+function showCourseSupport() {
+    document.getElementById("courseActionStatus").textContent = "Course support request noted for the selected class.";
+}
+
+renderCourseTabs();
+renderCourseContent();
+
+let requestedCourse = new URLSearchParams(window.location.search).get("course");
+if(requestedCourse && courseList.some(item => item.key === requestedCourse)) {
+    activeCourse = requestedCourse;
+    showCourses();
+    document.title = courseList.find(item => item.key === requestedCourse).label + " Course Center";
+}
+
+let freeMaterialList = [
+    { key: "ssc", label: "SSC", content: "SSC Exam Preparation Materials\n\n📚 Included:\n• General Awareness Notes and Current Affairs\n• English Language (Grammar, Vocabulary, Comprehension)\n• Quantitative Aptitude Practice Sets\n• Reasoning (Verbal and Non-Verbal)\n• Previous year question papers\n• Full length mock tests\n\nAccess unlimited practice questions and detailed solutions!", pdfUrl: "ssc.pdf" },
+    { key: "banking", label: "Banking", content: "Banking Exam Preparation Materials\n\n📚 Included:\n• Banking Awareness and Financial Concepts\n• Quantitative Aptitude for Banking Exams\n• English Proficiency (Essay, Letter Writing)\n• Reasoning and Logical Ability\n• Computer Knowledge for Bank Jobs\n• Interview preparation tips\n• Previous bank exam papers\n\nGet access to all major bank exam (SBI, IBPS, RBI) materials!" },
+    { key: "railway", label: "Railway", content: "Railway Exam Preparation Materials\n\n📚 Included:\n• General Awareness and Current Affairs\n• General Science (Physics, Chemistry, Biology)\n• Mathematics (Arithmetic, Algebra, Geometry)\n• Reasoning (Puzzles, Series, Coding-Decoding)\n• English Language Skills\n• Railway Technical Knowledge\n• Previous year RRB question papers\n• Chapter-wise practice tests\n\nComplete railway recruitment exam preparation resources!" }
+];
+
+function renderFreeMaterialTabs() {
+    let tabs = document.getElementById("freeMaterialTabs");
+    tabs.innerHTML = "";
+    freeMaterialList.forEach(item => {
+        let btn = document.createElement("button");
+        btn.textContent = item.label;
+        btn.dataset.key = item.key;
+        if(item.key === activeFreeMaterial) {
+            btn.classList.add("active");
+        }
+        btn.onclick = function() {
+            activeFreeMaterial = item.key;
+            renderFreeMaterialTabs();
+            renderFreeMaterialContent();
+        };
+        tabs.appendChild(btn);
+    });
+}
+
+function renderFreeMaterialContent() {
+    let target = document.getElementById("freeMaterialContent");
+    if(!activeFreeMaterial) {
+        target.classList.add("hidden");
+        return;
+    }
+    let content = freeMaterialList.find(item => item.key === activeFreeMaterial);
+    if(!content) content = freeMaterialList[0];
+    target.classList.remove("hidden");
+
+    // convert line breaks to HTML for better formatting, and add SSC PDF button if available
+    let contentHtml = content.content
+        .replace(/\n/g, "<br>")
+        .replace(/• /g, "&bull; ");
+
+    if (content.pdfUrl) {
+        contentHtml += `<br><br><a href="${content.pdfUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#0b1f3a;color:#fff;border-radius:8px;text-decoration:none;">Open SSC PDF</a>`;
+    }
+
+    target.innerHTML = contentHtml;
+}
+
+async function logout() {
+    if(!confirm("Logout")) return;
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}"
+        });
+        if(!response.ok) throw new Error("Could not end the server session");
+        localStorage.removeItem("currentUser");
+        window.location.href = "intel.html";
+    } catch(error) {
+        alert(error.message);
+    }
+}
+
+startStudentActivityTracking();
+
+</script>
+
+</body>
+</html>
