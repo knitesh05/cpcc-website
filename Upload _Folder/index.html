@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Career Point Coaching Classes - guidance for school, college, and competitive exam preparation in Birgaon and Urkura.">
+  <title>Career Point Coaching Classes | CPCC</title>
+  <style>
+    :root {
+      --navy:#0b1f3a;
+      --navy-light:#173c68;
+      --purple:#6741a5;
+      --cyan:#13b8d4;
+      --ink:#172033;
+      --muted:#667085;
+      --line:#e4e9f1;
+      --paper:#f5f7fb;
+      --white:#fff;
+      --shadow:0 18px 48px rgba(11,31,58,.10);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+    a { color:inherit; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    .container { width:min(1160px,calc(100% - 40px)); margin:0 auto; }
+    .site-header { position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(228,233,241,.82); background:rgba(255,255,255,.94); backdrop-filter:blur(16px); }
+    .header-inner { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; flex:0 0 auto; gap:11px; color:var(--navy); text-decoration:none; }
+    .brand img { width:48px; height:48px; border-radius:13px; object-fit:cover; box-shadow:0 5px 16px rgba(11,31,58,.12); }
+    .brand-copy { display:grid; gap:2px; }
+    .brand-copy strong { font-size:15px; letter-spacing:.01em; }
+    .brand-copy small { color:var(--muted); font-size:11px; letter-spacing:.13em; text-transform:uppercase; }
+    .nav-toggle { display:none; width:42px; height:42px; border:1px solid var(--line); border-radius:11px; background:white; color:var(--navy); font-size:20px; }
+    .nav-area { display:flex; align-items:center; gap:22px; }
+    .nav-links { display:flex; align-items:center; gap:19px; }
+    .nav-links a { color:#475467; font-size:13px; font-weight:650; text-decoration:none; transition:color .18s; }
+    .nav-links a:hover { color:var(--purple); }
+    .account-actions { display:flex; align-items:center; gap:9px; }
+    .language-control { display:flex; align-items:center; gap:6px; white-space:nowrap; color:#475467; font-size:11px; font-weight:700; }
+    .language-control select { min-height:38px; max-width:110px; padding:0 8px; border:1px solid var(--line); border-radius:9px; background:white; color:var(--navy); font-size:12px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:43px; padding:0 17px; border:1px solid transparent; border-radius:11px; text-decoration:none; font-size:13px; font-weight:750; transition:transform .18s,box-shadow .18s,background .18s; }
+    .button:hover { transform:translateY(-2px); }
+    .button-outline { border-color:#d6deea; background:white; color:var(--navy); }
+    .button-primary { background:linear-gradient(115deg,var(--cyan),#79ddeb); color:var(--navy); box-shadow:0 8px 18px rgba(19,184,212,.18); }
+    .button-dark { background:var(--navy); color:white; box-shadow:0 8px 18px rgba(11,31,58,.14); }
+    .login-wrap { position:relative; }
+    .login-menu { position:absolute; top:calc(100% + 10px); right:0; width:210px; padding:8px; border:1px solid var(--line); border-radius:13px; background:white; box-shadow:var(--shadow); }
+    .login-menu[hidden] { display:none; }
+    .login-menu a { display:block; padding:11px 12px; border-radius:8px; color:var(--ink); font-size:13px; font-weight:650; text-decoration:none; }
+    .login-menu a:hover { background:#f2f5fb; color:var(--purple); }
+    .hero { position:relative; overflow:hidden; padding:76px 0 66px; color:white; background:radial-gradient(circle at 85% 12%,rgba(121,221,235,.22),transparent 28%),linear-gradient(120deg,#0b1f3a 0%,#123b68 58%,#46357d 100%); }
+    .hero::after { position:absolute; right:-130px; bottom:-310px; width:620px; height:620px; border:1px solid rgba(255,255,255,.10); border-radius:50%; content:""; }
+    .hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:1.04fr .96fr; align-items:center; gap:50px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:#a5edf4; font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+    .eyebrow::before { width:23px; height:2px; background:var(--cyan); content:""; }
+    .hero h1 { max-width:640px; margin:17px 0; font-size:clamp(38px,5.5vw,66px); line-height:1.03; letter-spacing:-.045em; }
+    .hero h1 span { color:#85e2ed; }
+    .hero-copy > p { max-width:570px; margin:0; color:#d5e0ef; font-size:17px; line-height:1.75; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .hero .button-outline { border-color:rgba(255,255,255,.26); background:rgba(255,255,255,.08); color:white; }
+    .hero-note { margin-top:17px!important; color:#b9c9de!important; font-size:12px!important; }
+    .hero-visual { position:relative; min-height:360px; }
+    .hero-photo { position:absolute; inset:0 24px 18px 24px; width:calc(100% - 48px); height:calc(100% - 18px); border:5px solid rgba(255,255,255,.22); border-radius:27px; object-fit:cover; box-shadow:0 26px 62px rgba(0,0,0,.24); }
+    .hero-badge { position:absolute; right:0; bottom:0; max-width:220px; padding:16px 18px; border:1px solid rgba(255,255,255,.58); border-radius:15px; background:white; color:var(--navy); box-shadow:0 17px 38px rgba(0,0,0,.18); }
+    .hero-badge strong { display:block; margin-bottom:4px; font-size:14px; }
+    .hero-badge small { color:var(--muted); line-height:1.5; }
+    .section { padding:76px 0; }
+    .section-white { background:white; }
+    .section-heading { max-width:720px; margin:0 auto 34px; text-align:center; }
+    .section-heading .eyebrow { color:var(--purple); }
+    .section-heading h2 { margin:12px 0 10px; color:var(--navy); font-size:clamp(28px,4vw,42px); letter-spacing:-.035em; }
+    .section-heading p { margin:0; color:var(--muted); font-size:15px; line-height:1.7; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:45px; }
+    .about-copy h2 { margin:12px 0; color:var(--navy); font-size:clamp(28px,4vw,40px); letter-spacing:-.035em; }
+    .about-copy p { color:var(--muted); line-height:1.8; }
+    .about-quote { margin-top:22px; padding:16px 18px; border-left:3px solid var(--cyan); border-radius:0 12px 12px 0; background:#f2f8fb; color:var(--navy); font-weight:750; }
+    .about-photo-wrap { position:relative; }
+    .about-photo { display:block; width:100%; max-height:350px; border-radius:22px; object-fit:cover; box-shadow:var(--shadow); }
+    .location-chip { position:absolute; right:16px; bottom:16px; padding:10px 14px; border:1px solid rgba(255,255,255,.7); border-radius:999px; background:white; color:var(--navy); font-size:12px; font-weight:750; box-shadow:0 8px 22px rgba(11,31,58,.13); }
+    .course-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+    .course-card { min-height:225px; padding:22px; border:1px solid var(--line); border-radius:17px; background:white; box-shadow:0 7px 22px rgba(11,31,58,.045); transition:transform .2s,box-shadow .2s,border-color .2s; }
+    .course-card:hover { transform:translateY(-5px); border-color:#c8b9e8; box-shadow:var(--shadow); }
+    .course-icon { display:grid; width:43px; height:43px; place-items:center; border-radius:13px; background:linear-gradient(140deg,#e1f9fb,#eee8fb); color:var(--purple); font-size:21px; }
+    .course-card h3 { margin:18px 0 8px; color:var(--navy); font-size:16px; }
+    .course-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .course-card a { display:inline-block; margin-top:15px; color:#51408c; font-size:12px; font-weight:750; text-decoration:none; }
+    .resource-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .resource-card { padding:24px; border:1px solid var(--line); border-radius:18px; background:white; }
+    .resource-card h3 { margin:12px 0 8px; color:var(--navy); font-size:17px; }
+    .resource-card p,.resource-card li { color:var(--muted); font-size:13px; line-height:1.7; }
+    .resource-card ul { padding-left:18px; }
+    .resource-card .button { margin-top:10px; }
+    .notice-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+    .notice-card { padding:26px; border:1px solid var(--line); border-radius:18px; background:white; }
+    .notice-card h3 { margin:0 0 10px; color:var(--navy); font-size:18px; }
+    .notice-card p { margin:0; color:var(--muted); font-size:14px; line-height:1.75; }
+    .notice-card .button { margin-top:16px; }
+    .faculty-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:790px; margin:0 auto; gap:18px; }
+    .faculty-card { display:flex; align-items:center; gap:18px; padding:18px; border:1px solid var(--line); border-radius:18px; background:white; }
+    .faculty-card img { width:92px; height:92px; flex:0 0 92px; border-radius:16px; object-fit:cover; background:#e9eef6; }
+    .faculty-card h3 { margin:0 0 5px; color:var(--navy); font-size:16px; }
+    .faculty-card strong { color:var(--purple); font-size:12px; }
+    .faculty-card p { margin:7px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+    .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:18px; }
+    .contact-panel { padding:27px; border-radius:19px; background:white; box-shadow:0 8px 26px rgba(11,31,58,.06); }
+    .contact-panel h3 { margin:0 0 18px; color:var(--navy); }
+    .contact-line { display:flex; gap:12px; margin:15px 0; color:var(--muted); font-size:14px; line-height:1.6; }
+    .contact-line b { display:block; color:var(--ink); }
+    .contact-line a { color:#51408c; text-decoration:none; }
+    .branch-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .branch { padding:17px; border:1px solid var(--line); border-radius:13px; }
+    .branch h4 { margin:0 0 7px; color:var(--navy); }
+    .branch p { margin:0 0 10px; color:var(--muted); font-size:13px; line-height:1.5; }
+    .branch a { color:#51408c; font-size:12px; font-weight:750; text-decoration:none; }
+    .contact-phone { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .site-footer { padding:30px 0; background:#081a30; color:#c7d2e2; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .footer-brand { display:flex; align-items:center; gap:10px; color:white; font-weight:750; }
+    .footer-brand img { width:39px; height:39px; border-radius:10px; object-fit:cover; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:15px; }
+    .footer-links a { color:#c7d2e2; font-size:12px; text-decoration:none; }
+    .copyright { margin:12px 0 0; color:#99a9bf; font-size:11px; }
+    .modal-backdrop { position:fixed; inset:0; z-index:40; display:grid; place-items:center; overflow:auto; padding:22px; background:rgba(5,16,34,.68); backdrop-filter:blur(5px); }
+    .modal-backdrop[hidden] { display:none; }
+    .modal { position:relative; width:min(660px,100%); max-height:calc(100vh - 44px); overflow:auto; padding:28px; border:1px solid rgba(255,255,255,.8); border-radius:22px; background:white; box-shadow:0 28px 80px rgba(0,0,0,.3); }
+    .modal-head { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; }
+    .modal-head h2 { margin:0 0 7px; color:var(--navy); font-size:25px; }
+    .modal-head p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .close-button { display:grid; width:38px; height:38px; flex:0 0 38px; place-items:center; border:1px solid var(--line); border-radius:11px; background:white; color:var(--navy); font-size:20px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:20px; }
+    .form-field.full { grid-column:1/-1; }
+    .form-field label { display:block; margin-bottom:6px; color:#344054; font-size:12px; font-weight:750; }
+    .form-field input,.form-field select { width:100%; min-height:44px; padding:10px 12px; border:1px solid #d5deea; border-radius:10px; outline:none; background:white; color:var(--ink); }
+    .form-field input:focus,.form-field select:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(19,184,212,.13); }
+    .form-help { margin:8px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .form-actions { display:flex; align-items:center; gap:12px; margin-top:19px; }
+    .form-actions .button { border:0; }
+    #registrationStatus { min-height:20px; margin:12px 0 0; color:#b42318; font-size:13px; line-height:1.5; }
+    #registrationSuccess { padding:19px; border:1px solid #b8e4ca; border-radius:13px; background:#effaf3; color:#17643a; line-height:1.65; }
+    #registrationSuccess a { color:#17643a; font-weight:750; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
+    @media (max-width:1100px) {
+      .header-inner { min-height:70px; flex-wrap:wrap; gap:10px; padding:10px 0; }
+      .nav-toggle { display:block; margin-left:auto; }
+      .nav-area { display:none; width:100%; align-items:stretch; flex-direction:column; padding:6px 0 8px; }
+      .nav-area.open { display:flex; }
+      .nav-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; }
+      .nav-links a { padding:11px 8px; font-size:13px; }
+      .account-actions { justify-content:flex-start; flex-wrap:wrap; }
+    }
+    @media (max-width:1000px) {
+      .course-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:780px) {
+      .hero { padding:54px 0; }
+      .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; gap:32px; }
+      .hero-visual { min-height:320px; }
+      .resource-grid { grid-template-columns:1fr; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:560px) {
+      .container { width:min(100% - 28px,1160px); }
+      .brand-copy strong { max-width:210px; font-size:13px; }
+      .brand img { width:43px; height:43px; }
+      .hero h1 { font-size:42px; }
+      .hero-copy > p { font-size:15px; }
+      .hero-visual { min-height:255px; }
+      .hero-photo { inset:0 12px 17px 12px; width:calc(100% - 24px); height:calc(100% - 17px); border-radius:20px; }
+      .hero-badge { max-width:190px; padding:12px 14px; }
+      .section { padding:58px 0; }
+      .course-grid,.notice-grid,.faculty-grid,.branch-grid { grid-template-columns:1fr; }
+      .course-card { min-height:0; }
+      .faculty-card { align-items:flex-start; }
+      .faculty-card img { width:76px; height:76px; flex-basis:76px; }
+      .modal { padding:21px; }
+      .form-grid { grid-template-columns:1fr; }
+      .form-field.full { grid-column:auto; }
+      .form-actions { align-items:stretch; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; }
+    }
+  </style>
+  <link rel="stylesheet" href="study-materials.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Career Point Coaching Classes home">
+        <img src="images/CPCC LOGO.jpeg" alt="CPCC logo">
+        <span class="brand-copy"><strong>Career Point Coaching Classes</strong><small>Birgaon · Urkura</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navArea" aria-label="Open navigation">☰</button>
+      <div class="nav-area" id="navArea">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#courses">Courses</a>
+          <a href="#materials">Study Materials</a>
+          <a href="#live-classes">Live Classes</a>
+          <a href="#results">Results</a>
+          <a href="#faculty">Faculty</a>
+          <a href="#announcements">Updates</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="account-actions">
+          <div class="login-wrap">
+            <button class="button button-outline" id="loginToggle" type="button" aria-expanded="false" aria-controls="loginMenu">Login</button>
+            <div class="login-menu" id="loginMenu" hidden>
+              <a href="student-login.html">Student Login</a>
+              <a href="admin.html">Admin Login</a>
+            </div>
+          </div>
+          <button class="button button-primary" type="button" data-open-signup>Sign Up</button>
+          <label class="language-control" for="publicLanguage">
+            <span>Language</span>
+            <select id="publicLanguage" data-language-selector aria-label="Select language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Career Point Coaching Classes</span>
+          <h1>Your goal.<br><span>Our responsibility.</span></h1>
+          <p>Right guidance, better education, brighter future. Explore CPCC programmes for school, college, and competitive exam preparation.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#courses">Explore Courses <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="student-login.html">Student Login</a>
+          </div>
+          <p class="hero-note">Serving learners in Birgaon and Urkura.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" src="images/Group img.png" alt="Students at Career Point Coaching Classes">
+          <div class="hero-badge"><strong>Learn with purpose</strong><small>Concept learning, practice, revision, and guidance.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="eyebrow">About CPCC</span>
+          <h2>Guidance that supports every next step.</h2>
+          <p>Career Point Coaching Classes provides learning support across school and board subjects, degree programmes, competitive examinations, and personal development.</p>
+          <p>Our existing programme information highlights concept-building, regular practice, revision, doubt-clearing, and personal mentorship.</p>
+          <div class="about-quote">“Right Guidance, Better Education, Brighter Future.”</div>
+        </div>
+        <div class="about-photo-wrap">
+          <img class="about-photo" src="images/All teachers.png" alt="Career Point Coaching Classes teaching team">
+          <span class="location-chip">Birgaon · Urkura</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Our courses</span>
+          <h2>Find a programme that fits your path</h2>
+          <p>Programme areas below are based on the courses listed in the existing CPCC website.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <span class="course-icon" aria-hidden="true">▤</span>
+            <h3>School Foundation &amp; Boards</h3>
+            <p>Classes 5th–10th, classes 11th–12th, all subjects, PCMB, and Commerce.</p>
+            <a href="#contact">Ask about school courses →</a>
+          </article>
+          <article class="course-card">
+            <span class="course-icon" aria-hidden="true">⌘</span>
+            <h3>Undergraduate &amp; Postgraduate</h3>
+            <p>B.Sc., M.Sc., B.Tech Mathematics, B.Com., M.Com., BBA, and BCA support.</p>
+            <a href="#contact">Ask about degree courses →</a>
+          </article>
+          <article class="course-card">
+            <span class="course-icon" aria-hidden="true">◎</span>
+            <h3>Competitive &amp; Entrance Exams</h3>
+            <p>IIT-JAM, IIT-JEE, NEET, PET/PAT, CUET, and government exam preparation.</p>
+            <a href="#contact">Ask about exam preparation →</a>
+          </article>
+          <article class="course-card">
+            <span class="course-icon" aria-hidden="true">✦</span>
+            <h3>Skills &amp; Personal Growth</h3>
+            <p>Spoken English, English grammar, personality development, and career counselling.</p>
+            <a href="#contact">Ask about skill programmes →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="materials">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Free study materials</span>
+          <h2>Explore learning resources</h2>
+          <p>Browse official public resources and existing CPCC files. Categories without a verified resource are clearly marked.</p>
+        </div>
+        <div class="study-library" id="publicMaterialLibrary"></div>
+      </div>
+    </section>
+
+    <section class="section" id="live-classes">
+      <div class="container notice-grid">
+        <article class="notice-card">
+          <span class="eyebrow">Live classes</span>
+          <h3>Class schedules are shared by CPCC</h3>
+          <p>No public live-class schedule is configured on this page. Contact the coaching centre for current batch timings. Enrolled students can sign in to check their learning portal.</p>
+          <a class="button button-dark" href="student-login.html">Student Login</a>
+        </article>
+        <article class="notice-card" id="results">
+          <span class="eyebrow">Results &amp; achievements</span>
+          <h3>Student results stay private</h3>
+          <p>Individual student scores are not displayed publicly. For current result information, please contact the institute directly.</p>
+          <a class="button button-outline" href="#contact">Contact CPCC</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-white" id="faculty">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Meet the faculty</span>
+          <h2>Guidance from the CPCC team</h2>
+          <p>Names and roles shown here come from the existing institute website.</p>
+        </div>
+        <div class="faculty-grid">
+          <article class="faculty-card">
+            <img src="images/abhishek.png" alt="Abhishek Sir">
+            <div><h3>Abhishek Sir</h3><strong>Director &amp; Founder</strong><p>GATE in Mathematics 2022 · M.Sc · B.Sc</p></div>
+          </article>
+          <article class="faculty-card">
+            <img src="images/Vinay sir.png" alt="Vinay Sir">
+            <div><h3>Vinay Sir</h3><strong>Managing Director &amp; Co-founder</strong><p>Education Psychology · Elementary Education · B.Sc</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="announcements">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Announcements</span>
+          <h2>Stay connected with CPCC</h2>
+          <p>Contact the coaching centre for current batch updates, schedules, and admissions information. Student-specific notices are available after login.</p>
+        </div>
+        <div class="notice-grid">
+          <article class="notice-card"><h3>Batch information</h3><p>Ask the institute about current school, degree, and competitive exam batches.</p><a class="button button-outline" href="#contact">Get in touch</a></article>
+          <article class="notice-card"><h3>Student portal</h3><p>Sign in to access your student dashboard, learning resources, payments, and account details.</p><a class="button button-dark" href="student-login.html">Go to Student Login</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Contact us</span>
+          <h2>Visit or contact CPCC</h2>
+          <p>For course information and batch updates, contact the coaching centre.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Our branches</h3>
+            <div class="branch-grid">
+              <article class="branch"><h4>Main Branch · Birgaon</h4><p>Near Nagar Nigam Office, Birgaon</p><a href="https://maps.google.com/?q=Near+Nagar+Nigam+Office,+Birgaon" target="_blank" rel="noopener noreferrer">Open location →</a></article>
+              <article class="branch"><h4>Branch 2 · Urkura</h4><p>Bazar Chowk, Urkura</p><a href="https://maps.google.com/?q=Bazar+Chowk,+Urkura" target="_blank" rel="noopener noreferrer">Open location →</a></article>
+            </div>
+          </div>
+          <div class="contact-panel">
+            <h3>Speak with the coaching centre</h3>
+            <div class="contact-line"><span aria-hidden="true">☎</span><div><b>Phone &amp; WhatsApp</b><a href="tel:+917987687865">+91 79876 87865</a></div></div>
+            <div class="contact-line"><span aria-hidden="true">⌖</span><div><b>Locations</b><span>Birgaon and Urkura</span></div></div>
+            <div class="contact-phone">
+              <a class="button button-primary" href="tel:+917987687865">Call CPCC</a>
+              <a class="button button-outline" href="https://wa.me/917987687865" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <button class="button button-dark" type="button" data-open-signup>Register interest</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand"><img src="images/CPCC LOGO.jpeg" alt="">Career Point Coaching Classes</div>
+        <p class="copyright">© <span id="currentYear"></span> CPCC · Birgaon and Urkura</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a><a href="#courses">Courses</a><a href="#materials">Materials</a><a href="#contact">Contact</a>
+        <a href="student-login.html">Student Login</a><a href="admin.html">Admin Login</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="signupModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+      <div class="modal-head">
+        <div><h2 id="signupTitle">Create a student account</h2><p>Submit your details for CPCC admin approval. LMS access stays disabled until approval.</p></div>
+        <button class="close-button" id="closeSignup" type="button" aria-label="Close registration">×</button>
+      </div>
+      <form id="registrationForm">
+        <div class="form-grid" id="registrationFields">
+          <div class="form-field"><label for="regFirstName">First name *</label><input id="regFirstName" name="firstName" maxlength="100" autocomplete="given-name" required></div>
+          <div class="form-field"><label for="regLastName">Last name *</label><input id="regLastName" name="lastName" maxlength="100" autocomplete="family-name" required></div>
+          <div class="form-field"><label for="regUsername">Username *</label><input id="regUsername" name="username" minlength="3" maxlength="30" autocomplete="username" pattern="[A-Za-z0-9._-]{3,30}" required><p class="form-help">3–30 letters, numbers, dots, underscores, or hyphens.</p></div>
+          <div class="form-field"><label for="regEmail">Email *</label><input id="regEmail" name="email" type="email" maxlength="255" autocomplete="email" required></div>
+          <div class="form-field"><label for="regMobile">Mobile number</label><input id="regMobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" pattern="[6-9][0-9]{9}"></div>
+          <div class="form-field"><label for="regCourse">Course *</label>
+            <select id="regCourse" name="course" required>
+              <option value="">Select a course</option>
+              <optgroup label="School &amp; Boards">
+                <option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option>
+                <option>11th - Science</option><option>11th - Commerce</option><option>12th - Science</option><option>12th - Commerce</option>
+              </optgroup>
+              <optgroup label="College">
+                <option>B.Sc</option><option>M.Sc</option><option>B.Tech</option><option>B.Com</option><option>BBA</option><option>BCA</option>
+              </optgroup>
+              <optgroup label="Competitive &amp; Entrance">
+                <option>SSC</option><option>Bank</option><option>Railway</option><option>Police</option><option>SI</option><option>Army</option><option>Navy</option><option>Airforce</option><option>Navoday</option><option>Vyapam</option><option>Pre-B.Ed</option><option>D.El.Ed</option><option>PPT</option><option>IIT-JAM</option><option>PET</option>
+              </optgroup>
+              <optgroup label="Skills">
+                <option>Spoken English</option><option>English Grammar</option><option>Personality Development</option><option>Interview &amp; Career Counseling</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-field"><label for="regCity">City</label><input id="regCity" name="city" maxlength="100" autocomplete="address-level2"></div>
+          <div class="form-field"><label for="regGender">Gender</label><select id="regGender" name="gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+          <div class="form-field"><label for="regDob">Date of birth</label><input id="regDob" name="dob" type="date" autocomplete="bday"></div>
+          <div class="form-field"><label for="regPassword">Password *</label><input id="regPassword" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><p class="form-help">Use at least 10 characters.</p></div>
+          <div class="form-field"><label for="regConfirmPassword">Confirm password *</label><input id="regConfirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>
+        </div>
+        <p id="registrationStatus" role="status" aria-live="polite"></p>
+        <div id="registrationSuccess" hidden></div>
+        <div class="form-actions" id="registrationActions">
+          <button class="button button-primary" id="registrationSubmit" type="submit">Submit registration</button>
+          <span class="form-help">Fields marked * are required.</span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="study-materials.js"></script>
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const navArea = document.getElementById("navArea");
+    const loginToggle = document.getElementById("loginToggle");
+    const loginMenu = document.getElementById("loginMenu");
+    const signupModal = document.getElementById("signupModal");
+    const registrationForm = document.getElementById("registrationForm");
+    const registrationSubmit = document.getElementById("registrationSubmit");
+    let signupSubmitted = false;
+
+    function openSignup() {
+      if(signupSubmitted) {
+        registrationForm.reset();
+        document.getElementById("registrationFields").hidden = false;
+        document.getElementById("registrationActions").hidden = false;
+        document.getElementById("registrationSuccess").hidden = true;
+        document.getElementById("registrationStatus").textContent = "";
+        signupSubmitted = false;
+      }
+      signupModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if(!document.getElementById("registrationFields").hidden) {
+        document.getElementById("regFirstName").focus();
+      }
+    }
+
+    function closeSignup() {
+      signupModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navArea.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    loginToggle.addEventListener("click", () => {
+      const isOpen = loginMenu.hidden;
+      loginMenu.hidden = !isOpen;
+      loginToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", event => {
+      if(!event.target.closest(".login-wrap")) {
+        loginMenu.hidden = true;
+        loginToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelectorAll("[data-open-signup]").forEach(button => button.addEventListener("click", openSignup));
+    document.getElementById("closeSignup").addEventListener("click", closeSignup);
+    signupModal.addEventListener("click", event => {
+      if(event.target === signupModal) closeSignup();
+    });
+    document.addEventListener("keydown", event => {
+      if(event.key === "Escape" && !signupModal.hidden) closeSignup();
+    });
+    navArea.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => {
+      navArea.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    registrationForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const status = document.getElementById("registrationStatus");
+      const success = document.getElementById("registrationSuccess");
+      status.textContent = "";
+      success.hidden = true;
+      const password = document.getElementById("regPassword").value;
+      if(password !== document.getElementById("regConfirmPassword").value) {
+        status.textContent = "Passwords do not match.";
+        return;
+      }
+      registrationSubmit.disabled = true;
+      registrationSubmit.textContent = "Submitting…";
+      const body = Object.fromEntries(new FormData(registrationForm).entries());
+      delete body.confirmPassword;
+      try {
+        const response = await fetch("/api/students/register", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(body)
+        });
+        const result = await response.json().catch(() => ({}));
+        if(!response.ok) throw new Error(result.error || "Unable to submit registration");
+        document.getElementById("registrationFields").hidden = true;
+        document.getElementById("registrationActions").hidden = true;
+        success.innerHTML = `${result.message} <a href="student-login.html">Go to Student Login</a>`;
+        success.hidden = false;
+        signupSubmitted = true;
+      } catch(error) {
+        status.textContent = error.message === "Failed to fetch"
+          ? "Could not connect to CPCC. Make sure the Node.js server is running."
+          : error.message;
+      } finally {
+        registrationSubmit.disabled = false;
+        registrationSubmit.textContent = "Submit registration";
+      }
+    });
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    if(location.hash === "#signup" || sessionStorage.getItem("cpccOpenSignup") === "1") {
+      sessionStorage.removeItem("cpccOpenSignup");
+      openSignup();
+    }
+  </script>
+  <script>window.CPCCStudyMaterials.mount("publicMaterialLibrary");</script>
+  <script src="public-i18n.js"></script>
+</body>
+</html>
